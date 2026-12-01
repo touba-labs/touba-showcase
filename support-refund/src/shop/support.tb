@@ -1,0 +1,41 @@
+module shop.support
+
+limits run
+    max_tool_calls as 3
+
+type Order
+    id is Text
+    customer is Text
+    amount is Int
+    days_late is Int
+
+tool GetOrder
+    description "Read an order from the shop."
+    takes order_id as Text
+    gives Order
+
+tool Refund
+    description "Refund an order to the customer."
+    takes order_id as Text
+    takes amount as Int
+    gives Text
+    human.approve
+        with role as "support-lead"
+
+agent SupportAgent
+    takes message as Text
+    gives Text
+    responsibility "Answer the customer. Offer a refund only when the order arrived more than 7 days late."
+    uses GetOrder
+    uses Refund
+    callable_by strategy HandleMessage
+
+strategy HandleMessage
+    takes message as Text
+    gives Text
+    uses SupportAgent
+    do
+        SupportAgent
+            with message as message
+            into reply
+        give reply

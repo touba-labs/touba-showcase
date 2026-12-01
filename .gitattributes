@@ -1,0 +1,2 @@
+# Preserve the upstream ISO 20022 schema bytes and their verified fingerprints.
+*.xsd -text whitespace=cr-at-eol

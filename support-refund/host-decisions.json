@@ -1,0 +1,6 @@
+{
+  "bindings": {
+    "tool:shop.support/GetOrder": { "effect_contract": { "kind": "none" } },
+    "tool:shop.support/Refund": { "effect_contract": { "kind": "external_write", "retry_mode": "idempotency_key" } }
+  }
+}

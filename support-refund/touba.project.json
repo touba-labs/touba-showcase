@@ -1,0 +1,19 @@
+{
+  "project_version": "touba-project-v1",
+  "language": "javascript",
+  "sdk": "@touba/sdk",
+  "artifact_layout": "touba-artifacts-v1",
+  "run_profiles": {
+    "pure": {
+      "require_supply_chain_lock": false
+    },
+    "dev": {
+      "require_supply_chain_lock": false
+    },
+    "prod": {
+      "require_supply_chain_lock": true,
+      "supply_chain_lock": "touba.lock.json"
+    }
+  },
+  "entry": "strategy:shop.support/HandleMessage"
+}
